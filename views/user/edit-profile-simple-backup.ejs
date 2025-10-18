@@ -1,0 +1,100 @@
+<%- include('../partials/head', { pageTitle: 'Edit Profile - SplitMate' }) %>
+<%- include('../partials/nav', { isLoggedIn: true }) %>
+
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+  <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="max-w-2xl mx-auto">
+      <h1 class="text-3xl font-bold text-center mb-8">Edit Profile</h1>
+      
+      <div class="bg-white rounded-2xl shadow-xl p-8">
+        <form action="/user/profile" method="POST" enctype="multipart/form-data" class="space-y-6">
+          
+          <div>
+            <label for="firstName" class="block text-sm font-semibold text-gray-700 mb-2">
+              First Name
+            </label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              value="<%= user.firstName %>"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="lastName" class="block text-sm font-semibold text-gray-700 mb-2">
+              Last Name
+            </label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              value="<%= user.lastName %>"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value="<%= user.email %>"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">
+              Phone
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              value="<%= user.phone || '' %>"
+              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="profilePicture" class="block text-sm font-semibold text-gray-700 mb-2">
+              Profile Picture
+            </label>
+            <input
+              type="file"
+              id="profilePicture"
+              name="profilePicture"
+              accept="image/*"
+              class="w-full px-4 py-3 border border-gray-300 rounded-xl"
+            />
+          </div>
+
+          <div class="flex gap-4 pt-6">
+            <button
+              type="submit"
+              class="flex-1 bg-blue-600 text-white py-3 px-6 rounded-xl hover:bg-blue-700 transition-colors font-semibold"
+            >
+              Save Changes
+            </button>
+            
+            <a
+              href="/user/groups"
+              class="flex-1 bg-gray-100 text-gray-700 py-3 px-6 rounded-xl hover:bg-gray-200 transition-colors font-semibold text-center"
+            >
+              Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
